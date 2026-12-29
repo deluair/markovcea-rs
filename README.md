@@ -317,6 +317,7 @@ fn main() -> Result<()> {
 
 - **Python / R / Stata wrappers**: [`wrappers/python/markovcea_py.py`](wrappers/python/markovcea_py.py) (stdlib + NumPy), [`wrappers/r/markovcea.R`](wrappers/r/markovcea.R) (base R + `data.table`), and [`wrappers/stata/markovcea.ado`](wrappers/stata/markovcea.ado) (base Stata 15+ & Mata) invoke the compiled `markovcea` binary without extra FFI toolchains.
 - **Worked PhD Monte Carlo & Policy Replication**: [`examples/phd_replication.rs`](examples/phd_replication.rs) and [`docs/PHD_GUIDE.md`](docs/PHD_GUIDE.md) implement finite-sample EVPI/EVPPI coverage studies, CRN microsimulation size/power tables, and a 40-cycle U.S. oncology policy counterfactual (`cargo run --release --example phd_replication`).
+- **Real Public-Data Empirical Replication**: [`examples/real_data_analysis.py`](examples/real_data_analysis.py) and [`docs/EMPIRICAL_RESULTS.md`](docs/EMPIRICAL_RESULTS.md) execute the compiled pure-Rust `markovcea` binary directly on real CDC NCHS USALEEP (2010–2015), CMS Medicaid SDUD (2026 Q1–Q2), and CMS Medicare SNF (FY 2024) federal datasets, including single-agency native CLI runs and U.S. geographic / specialty-drug heterogeneity tables (`python3 examples/real_data_analysis.py`).
 
 ---
 
