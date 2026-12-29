@@ -1,0 +1,23 @@
+{
+  "source_kind": "cdc_usaleep+cms_medicaid_sdud+cms_hrrp",
+  "usaleep_rows_total": 20000,
+  "usaleep_rows_valid": 20000,
+  "sdud_rows_total": 20000,
+  "sdud_rows_valid": 8189,
+  "hrrp_rows_total": 13837,
+  "hrrp_rows_valid": 13837,
+  "life_expectancy_e0": 78.775585,
+  "life_expectancy_sd_tracts": 3.969595860076894,
+  "life_expectancy_se": 1.9249591500000003,
+  "sdud_mean_per_rx": 258.2128867563292,
+  "sdud_sd_per_rx": 1827.6476739758346,
+  "annual_drug_cost_soc": 3098.5546410759507,
+  "annual_drug_cost_mono": 6042.181550098104,
+  "annual_drug_cost_targeted": 10535.085779658231,
+  "annual_drug_cost_combo": 17351.905990025323,
+  "drug_cost_cv": 0.35,
+  "hrrp_mean_per_stay": 18043.086886285477,
+  "acute_toll_cost": 18043.086886285477,
+  "progressed_annual_cost": 20749.549919228295,
+  "gompertz_beta": 5.151301821243958e-05
+}

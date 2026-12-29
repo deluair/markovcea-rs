@@ -1,0 +1,1818 @@
+{
+  "engine": "R",
+  "r_version": "R version 4.6.2 (2026-10-29)",
+  "parity_metrics": {
+    "n_draws": 5000,
+    "n_strategies": 4,
+    "n_parameters": 10,
+    "elapsed_ms": 1540,
+    "deterministic_cohort_parity": {
+      "none_discrete_start": {
+        "strategies": [
+          {
+            "strategy_index": 0,
+            "strategy_name": "Standard of Care",
+            "total_cost": 104580.48814036843,
+            "total_qaly": 6.9059455915821433,
+            "undiscounted_cost": 134318.07262786548,
+            "undiscounted_qaly": 8.5900956801241737,
+            "life_years": 11.809121495041854
+          },
+          {
+            "strategy_index": 1,
+            "strategy_name": "Monotherapy (Gen-1)",
+            "total_cost": 132920.66998768403,
+            "total_qaly": 7.2859597332857833,
+            "undiscounted_cost": 169553.63202438669,
+            "undiscounted_qaly": 9.1398127930533128,
+            "life_years": 12.384789237088855
+          },
+          {
+            "strategy_index": 2,
+            "strategy_name": "Targeted Therapy",
+            "total_cost": 178141.26854147599,
+            "total_qaly": 7.9647167666259957,
+            "undiscounted_cost": 226522.04605283542,
+            "undiscounted_qaly": 10.130401018674364,
+            "life_years": 13.22784805496531
+          },
+          {
+            "strategy_index": 3,
+            "strategy_name": "Combination Regimen",
+            "total_cost": 255479.70647612785,
+            "total_qaly": 8.6447489842837744,
+            "undiscounted_cost": 324396.73528404487,
+            "undiscounted_qaly": 11.138848752043561,
+            "life_years": 14.087367187499648
+          }
+        ],
+        "frontier": {
+          "frontier_indices": [0, 2, 3],
+          "rows": [
+            {
+              "strategy_index": 0,
+              "strategy_name": "Standard of Care",
+              "expected_cost": 104580.48814036843,
+              "expected_qaly": 6.9059455915821433,
+              "status": "undominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 1,
+              "strategy_name": "Monotherapy (Gen-1)",
+              "expected_cost": 132920.66998768403,
+              "expected_qaly": 7.2859597332857833,
+              "status": "extendedly_dominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 2,
+              "strategy_name": "Targeted Therapy",
+              "expected_cost": 178141.26854147599,
+              "expected_qaly": 7.9647167666259957,
+              "status": "undominated",
+              "incremental_cost": 73560.780401107564,
+              "incremental_qaly": 1.0587711750438524,
+              "icer": 69477.505749115997,
+              "comparator_index": 0
+            },
+            {
+              "strategy_index": 3,
+              "strategy_name": "Combination Regimen",
+              "expected_cost": 255479.70647612785,
+              "expected_qaly": 8.6447489842837744,
+              "status": "undominated",
+              "incremental_cost": 77338.437934651854,
+              "incremental_qaly": 0.68003221765777866,
+              "icer": 113727.6086727583,
+              "comparator_index": 2
+            }
+          ]
+        }
+      },
+      "half_cycle_discrete_start": {
+        "strategies": [
+          {
+            "strategy_index": 0,
+            "strategy_name": "Standard of Care",
+            "total_cost": 102484.76263664423,
+            "total_qaly": 6.5062320232735393,
+            "undiscounted_cost": 132232.01619625889,
+            "undiscounted_qaly": 8.1910300311263313,
+            "life_years": 11.310402539353813
+          },
+          {
+            "strategy_index": 1,
+            "strategy_name": "Monotherapy (Gen-1)",
+            "total_cost": 128526.71384451649,
+            "total_qaly": 6.881312951599301,
+            "undiscounted_cost": 165173.34731378366,
+            "undiscounted_qaly": 8.7359650045408284,
+            "life_years": 11.886362538742631
+          },
+          {
+            "strategy_index": 2,
+            "strategy_name": "Targeted Therapy",
+            "total_cost": 170351.25743805146,
+            "total_qaly": 7.5502168086404939,
+            "undiscounted_cost": 218754.63021096477,
+            "undiscounted_qaly": 9.7170321746232418,
+            "life_years": 12.73000932391688
+          },
+          {
+            "strategy_index": 3,
+            "strategy_name": "Combination Regimen",
+            "total_cost": 242247.1624219665,
+            "total_qaly": 8.2204346483360471,
+            "undiscounted_cost": 311203.67723906541,
+            "undiscounted_qaly": 10.7160854140947,
+            "life_years": 13.590262260656161
+          }
+        ],
+        "frontier": {
+          "frontier_indices": [0, 2, 3],
+          "rows": [
+            {
+              "strategy_index": 0,
+              "strategy_name": "Standard of Care",
+              "expected_cost": 102484.76263664423,
+              "expected_qaly": 6.5062320232735393,
+              "status": "undominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 1,
+              "strategy_name": "Monotherapy (Gen-1)",
+              "expected_cost": 128526.71384451649,
+              "expected_qaly": 6.881312951599301,
+              "status": "extendedly_dominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 2,
+              "strategy_name": "Targeted Therapy",
+              "expected_cost": 170351.25743805146,
+              "expected_qaly": 7.5502168086404939,
+              "status": "undominated",
+              "incremental_cost": 67866.494801407229,
+              "incremental_qaly": 1.0439847853669546,
+              "icer": 65007.168449828081,
+              "comparator_index": 0
+            },
+            {
+              "strategy_index": 3,
+              "strategy_name": "Combination Regimen",
+              "expected_cost": 242247.1624219665,
+              "expected_qaly": 8.2204346483360471,
+              "status": "undominated",
+              "incremental_cost": 71895.904983915039,
+              "incremental_qaly": 0.67021783969555315,
+              "icer": 107272.44296656412,
+              "comparator_index": 2
+            }
+          ]
+        }
+      },
+      "life_table_continuous": {
+        "strategies": [
+          {
+            "strategy_index": 0,
+            "strategy_name": "Standard of Care",
+            "total_cost": 102313.65718156684,
+            "total_qaly": 6.5012715478965957,
+            "undiscounted_cost": 132232.01619625889,
+            "undiscounted_qaly": 8.1910300311263313,
+            "life_years": 11.310402539353809
+          },
+          {
+            "strategy_index": 1,
+            "strategy_name": "Monotherapy (Gen-1)",
+            "total_cost": 128327.12954256305,
+            "total_qaly": 6.8763341828196429,
+            "undiscounted_cost": 165173.34731378357,
+            "undiscounted_qaly": 8.7359650045408301,
+            "life_years": 11.886362538742627
+          },
+          {
+            "strategy_index": 2,
+            "strategy_name": "Targeted Therapy",
+            "total_cost": 170113.11129514236,
+            "total_qaly": 7.5451898155588522,
+            "undiscounted_cost": 218754.63021096477,
+            "undiscounted_qaly": 9.7170321746232329,
+            "life_years": 12.730009323916878
+          },
+          {
+            "strategy_index": 3,
+            "strategy_name": "Combination Regimen",
+            "total_cost": 241945.47576089422,
+            "total_qaly": 8.2153601957614821,
+            "undiscounted_cost": 311203.67723906535,
+            "undiscounted_qaly": 10.716085414094703,
+            "life_years": 13.590262260656157
+          }
+        ],
+        "frontier": {
+          "frontier_indices": [0, 2, 3],
+          "rows": [
+            {
+              "strategy_index": 0,
+              "strategy_name": "Standard of Care",
+              "expected_cost": 102313.65718156684,
+              "expected_qaly": 6.5012715478965957,
+              "status": "undominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 1,
+              "strategy_name": "Monotherapy (Gen-1)",
+              "expected_cost": 128327.12954256305,
+              "expected_qaly": 6.8763341828196429,
+              "status": "extendedly_dominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 2,
+              "strategy_name": "Targeted Therapy",
+              "expected_cost": 170113.11129514236,
+              "expected_qaly": 7.5451898155588522,
+              "status": "undominated",
+              "incremental_cost": 67799.454113575513,
+              "incremental_qaly": 1.0439182676622565,
+              "icer": 64947.090412935446,
+              "comparator_index": 0
+            },
+            {
+              "strategy_index": 3,
+              "strategy_name": "Combination Regimen",
+              "expected_cost": 241945.47576089422,
+              "expected_qaly": 8.2153601957614821,
+              "status": "undominated",
+              "incremental_cost": 71832.36446575186,
+              "incremental_qaly": 0.67017038020262998,
+              "icer": 107185.22720152585,
+              "comparator_index": 2
+            }
+          ]
+        }
+      },
+      "simpson_continuous": {
+        "strategies": [
+          {
+            "strategy_index": 0,
+            "strategy_name": "Standard of Care",
+            "total_cost": 102586.60935058935,
+            "total_qaly": 6.4996665453924276,
+            "undiscounted_cost": 132499.32413780948,
+            "undiscounted_qaly": 8.1864705625478482,
+            "life_years": 11.309151622866885
+          },
+          {
+            "strategy_index": 1,
+            "strategy_name": "Monotherapy (Gen-1)",
+            "total_cost": 128519.88583697827,
+            "total_qaly": 6.8748427542128612,
+            "undiscounted_cost": 165341.5262649199,
+            "undiscounted_qaly": 8.7315322811047036,
+            "life_years": 11.884949154675402
+          },
+          {
+            "strategy_index": 2,
+            "strategy_name": "Targeted Therapy",
+            "total_cost": 170204.28025059067,
+            "total_qaly": 7.5439624903256695,
+            "undiscounted_cost": 218793.9737047223,
+            "undiscounted_qaly": 9.7128809068624058,
+            "life_years": 12.72847061181878
+          },
+          {
+            "strategy_index": 3,
+            "strategy_name": "Combination Regimen",
+            "total_cost": 241891.21884799545,
+            "total_qaly": 8.2142997576261951,
+            "undiscounted_cost": 311054.76328517328,
+            "undiscounted_qaly": 10.712122880136308,
+            "life_years": 13.588632310325126
+          }
+        ],
+        "frontier": {
+          "frontier_indices": [0, 2, 3],
+          "rows": [
+            {
+              "strategy_index": 0,
+              "strategy_name": "Standard of Care",
+              "expected_cost": 102586.60935058935,
+              "expected_qaly": 6.4996665453924276,
+              "status": "undominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 1,
+              "strategy_name": "Monotherapy (Gen-1)",
+              "expected_cost": 128519.88583697827,
+              "expected_qaly": 6.8748427542128612,
+              "status": "extendedly_dominated",
+              "incremental_cost": null,
+              "incremental_qaly": null,
+              "icer": null,
+              "comparator_index": null
+            },
+            {
+              "strategy_index": 2,
+              "strategy_name": "Targeted Therapy",
+              "expected_cost": 170204.28025059067,
+              "expected_qaly": 7.5439624903256695,
+              "status": "undominated",
+              "incremental_cost": 67617.670900001322,
+              "incremental_qaly": 1.0442959449332418,
+              "icer": 64749.529315010295,
+              "comparator_index": 0
+            },
+            {
+              "strategy_index": 3,
+              "strategy_name": "Combination Regimen",
+              "expected_cost": 241891.21884799545,
+              "expected_qaly": 8.2142997576261951,
+              "status": "undominated",
+              "incremental_cost": 71686.938597404776,
+              "incremental_qaly": 0.67033726730052567,
+              "icer": 106941.59804972634,
+              "comparator_index": 2
+            }
+          ]
+        }
+      }
+    },
+    "psa_frontier": {
+      "frontier_indices": [0, 2, 3],
+      "rows": [
+        {
+          "strategy_index": 0,
+          "strategy_name": "Strategy_0",
+          "expected_cost": 104250.52820305232,
+          "expected_qaly": 6.5098154641274313,
+          "status": "undominated",
+          "incremental_cost": null,
+          "incremental_qaly": null,
+          "icer": null,
+          "comparator_index": null
+        },
+        {
+          "strategy_index": 1,
+          "strategy_name": "Strategy_1",
+          "expected_cost": 121195.3943461912,
+          "expected_qaly": 6.8850962452218516,
+          "status": "extendedly_dominated",
+          "incremental_cost": null,
+          "incremental_qaly": null,
+          "icer": null,
+          "comparator_index": null
+        },
+        {
+          "strategy_index": 2,
+          "strategy_name": "Strategy_2",
+          "expected_cost": 148313.41945038087,
+          "expected_qaly": 7.5505222553580911,
+          "status": "undominated",
+          "incremental_cost": 44062.891247328545,
+          "incremental_qaly": 1.0407067912306598,
+          "icer": 42339.390516730615,
+          "comparator_index": 0
+        },
+        {
+          "strategy_index": 3,
+          "strategy_name": "Strategy_3",
+          "expected_cost": 193672.55501473285,
+          "expected_qaly": 8.2262490022279682,
+          "status": "undominated",
+          "incremental_cost": 45359.135564351978,
+          "incremental_qaly": 0.6757267468698771,
+          "icer": 67126.446858091687,
+          "comparator_index": 2
+        }
+      ]
+    },
+    "nmb_100k": [
+      {
+        "strategy_index": 0,
+        "strategy_name": "Strategy_0",
+        "wtp": 100000,
+        "mean_nmb": 546731.01820969081,
+        "sd_nmb": 32144.774608947359,
+        "mean_inmb": 0,
+        "mean_nhb": 5.4673101820969077,
+        "prob_inmb_positive": 0
+      },
+      {
+        "strategy_index": 1,
+        "strategy_name": "Strategy_1",
+        "wtp": 100000,
+        "mean_nmb": 567314.23017599399,
+        "sd_nmb": 32776.195431316701,
+        "mean_inmb": 20583.211966303177,
+        "mean_nhb": 5.6731423017599401,
+        "prob_inmb_positive": 1
+      },
+      {
+        "strategy_index": 2,
+        "strategy_name": "Strategy_2",
+        "wtp": 100000,
+        "mean_nmb": 606738.80608542822,
+        "sd_nmb": 43171.793332702109,
+        "mean_inmb": 60007.787875737413,
+        "mean_nhb": 6.0673880608542827,
+        "prob_inmb_positive": 0.97840000000000005
+      },
+      {
+        "strategy_index": 3,
+        "strategy_name": "Strategy_3",
+        "wtp": 100000,
+        "mean_nmb": 628952.34520806395,
+        "sd_nmb": 54088.243368364376,
+        "mean_inmb": 82221.326998373144,
+        "mean_nhb": 6.2895234520806396,
+        "prob_inmb_positive": 0.96399999999999997
+      }
+    ],
+    "ceac_ceaf": {
+      "n_draws": 5000,
+      "strategy_names": ["Strategy_0", "Strategy_1", "Strategy_2", "Strategy_3"],
+      "points": [
+        {
+          "wtp": 0,
+          "optimal_strategy": 0,
+          "ceaf_prob": 0.99940000000000007,
+          "ceac_probs": [0.99940000000000007, 0, 0.00060000000000000006, 0],
+          "expected_nmb": [-104250.52820305232, -121195.3943461912, -148313.41945038087, -193672.55501473285]
+        },
+        {
+          "wtp": 50000,
+          "optimal_strategy": 2,
+          "ceaf_prob": 0.41120000000000001,
+          "ceac_probs": [0.0086, 0.25700000000000001, 0.41120000000000001, 0.32320000000000004],
+          "expected_nmb": [221240.24500331926, 223059.41791490139, 229212.69331752366, 217639.89509666557]
+        },
+        {
+          "wtp": 100000,
+          "optimal_strategy": 3,
+          "ceaf_prob": 0.74780000000000002,
+          "ceac_probs": [0, 0.026000000000000002, 0.22620000000000001, 0.74780000000000002],
+          "expected_nmb": [546731.01820969081, 567314.23017599399, 606738.80608542822, 628952.34520806395]
+        },
+        {
+          "wtp": 150000,
+          "optimal_strategy": 3,
+          "ceaf_prob": 0.92700000000000005,
+          "ceac_probs": [0, 0.0018000000000000002, 0.071199999999999999, 0.92700000000000005],
+          "expected_nmb": [872221.79141606239, 911569.04243708658, 984264.91885333275, 1040264.7953194623]
+        },
+        {
+          "wtp": 200000,
+          "optimal_strategy": 3,
+          "ceaf_prob": 0.97940000000000005,
+          "ceac_probs": [0, 0.00020000000000000001, 0.020400000000000001, 0.97940000000000005],
+          "expected_nmb": [1197712.5646224341, 1255823.8546981793, 1361791.0316212373, 1451577.2454308609]
+        }
+      ]
+    },
+    "evpi": {
+      "n_draws": 5000,
+      "points": [
+        {
+          "wtp": 0,
+          "evpi": 0.28975368434489529,
+          "mcse": 0.19773676299739831,
+          "optimal_strategy": 0,
+          "population_evpi": null
+        },
+        {
+          "wtp": 50000,
+          "evpi": 11707.955335916666,
+          "mcse": 215.63271735731146,
+          "optimal_strategy": 2,
+          "population_evpi": null
+        },
+        {
+          "wtp": 100000,
+          "evpi": 6012.4146196773236,
+          "mcse": 208.93374926253239,
+          "optimal_strategy": 3,
+          "population_evpi": null
+        },
+        {
+          "wtp": 150000,
+          "evpi": 1464.2145074924474,
+          "mcse": 100.6143963169346,
+          "optimal_strategy": 3,
+          "population_evpi": null
+        },
+        {
+          "wtp": 200000,
+          "evpi": 359.37250727017846,
+          "mcse": 46.068501425805962,
+          "optimal_strategy": 3,
+          "population_evpi": null
+        }
+      ]
+    },
+    "evppi": {
+      "poly_deg3_param0": {
+        "parameter_names": ["hr_targeted"],
+        "n_draws": 5000,
+        "points": [
+          {
+            "wtp": 0,
+            "evppi": 0,
+            "evpi": 0.28975368434489529,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00033631367671782542,
+                "adj_r_squared": -0.00026396475782375362,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 55386.327089361461,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.00095786992420010542,
+                "adj_r_squared": 0.0003579647219928983,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 442195484.76415014,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 4.3055242326395238e-05,
+                "adj_r_squared": -0.00055739928815268236,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 1378043066.7730281,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 50000,
+            "evppi": 853.22470519008789,
+            "evpi": 11707.955335916666,
+            "evppi_to_evpi_ratio": 0.072875637180869493,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 4.9247565271026694e-05,
+                "adj_r_squared": -0.00055120324683954891,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 900397.15003422112,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.11152547183148609,
+                "adj_r_squared": 0.11099196030536407,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 447123237.39827764,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.020544805436653157,
+                "adj_r_squared": 0.019956661805009879,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 1423292109.2381148,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 100000,
+            "evppi": 0,
+            "evpi": 6012.4146196773236,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 4.1056704652153719e-05,
+                "adj_r_squared": -0.00055939902590962376,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 3361897.056158511,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.34075375162707999,
+                "adj_r_squared": 0.34035788718650373,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 460368631.22169888,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.072333200721711899,
+                "adj_r_squared": 0.071776155005571995,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 1566011275.0439744,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 150000,
+            "evppi": 0,
+            "evpi": 1464.2145074924474,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 4.0281526234808851e-05,
+                "adj_r_squared": -0.00056017466980629038,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 7439886.0454622572,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.53112737684555089,
+                "adj_r_squared": 0.53084582803260782,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 481931666.23441267,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.13289208503924299,
+                "adj_r_squared": 0.13237140374523126,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 1806200564.1906068,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 200000,
+            "evppi": 0,
+            "evpi": 359.37250727017846,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 4.0300929691317045e-05,
+                "adj_r_squared": -0.00056015525469854666,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 13134364.117945412,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.65692245657164428,
+                "adj_r_squared": 0.65671644523651929,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 511812342.43641853,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.18726779817402306,
+                "adj_r_squared": 0.18677976842913158,
+                "edf": 4,
+                "residual_df": 4996,
+                "gcv_score": 2143859976.6780188,
+                "selected_penalties": []
+              }
+            ]
+          }
+        ]
+      },
+      "gam_fixed_eta1_param0": {
+        "parameter_names": ["hr_targeted"],
+        "n_draws": 5000,
+        "points": [
+          {
+            "wtp": 0,
+            "evppi": 0,
+            "evpi": 0.28975368434489529,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00072064743098343431,
+                "adj_r_squared": -0.00071499139698150138,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 55457.607985090748,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.0021972556888023576,
+                "adj_r_squared": 0.0007637382657710301,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 442385378.49177581,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.00074323066899550927,
+                "adj_r_squared": -0.00069237571421476574,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 1379380741.3506477,
+                "selected_penalties": [1]
+              }
+            ]
+          },
+          {
+            "wtp": 50000,
+            "evppi": 903.98425261011505,
+            "evpi": 11707.955335916666,
+            "evppi_to_evpi_ratio": 0.077211112160374351,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00062609257418211328,
+                "adj_r_squared": -0.00080968209830256654,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 901382.40449044271,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.11258034759941138,
+                "adj_r_squared": 0.11130541471261635,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 447339112.23583812,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.021295876380310719,
+                "adj_r_squared": 0.019889797452185332,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 1424578729.5699053,
+                "selected_penalties": [1]
+              }
+            ]
+          },
+          {
+            "wtp": 100000,
+            "evppi": 0,
+            "evpi": 6012.4146196773236,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00064709916741012563,
+                "adj_r_squared": -0.00078864532544509203,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 3365477.4817874739,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.34149626945728762,
+                "adj_r_squared": 0.34055021416104192,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 460619019.13620228,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.073078154343510615,
+                "adj_r_squared": 0.071746469676262858,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 1567370102.2066004,
+                "selected_penalties": [1]
+              }
+            ]
+          },
+          {
+            "wtp": 150000,
+            "evppi": 0,
+            "evpi": 1464.2145074924474,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00065527377021756816,
+                "adj_r_squared": -0.00078045897839684741,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 7447742.8398761945,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.53162505658120451,
+                "adj_r_squared": 0.53095215440115928,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 482225099.19287229,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.13359461124199279,
+                "adj_r_squared": 0.13234986900483825,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 1807754859.2607377,
+                "selected_penalties": [1]
+              }
+            ]
+          },
+          {
+            "wtp": 200000,
+            "evppi": 0,
+            "evpi": 359.37250727017846,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00065955046607912848,
+                "adj_r_squared": -0.00077617613831693077,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 13148178.478756582,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.65726427217619543,
+                "adj_r_squared": 0.65677187261111913,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 512157352.4058454,
+                "selected_penalties": [1]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.18791561116186328,
+                "adj_r_squared": 0.18674891050182973,
+                "edf": 8.1716308466396761,
+                "residual_df": 4991.8283691533607,
+                "gcv_score": 2145733000.7323184,
+                "selected_penalties": [1]
+              }
+            ]
+          }
+        ]
+      },
+      "gam_auto_gcv_param0": {
+        "parameter_names": ["hr_targeted"],
+        "n_draws": 5000,
+        "points": [
+          {
+            "wtp": 0,
+            "evppi": 0,
+            "evpi": 0.28975368434489529,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00021835527906566288,
+                "adj_r_squared": 1.8298183110943e-05,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 55348.541714096085,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.00067009775996207388,
+                "adj_r_squared": 0.00040506877566504063,
+                "edf": 2.3254167774522476,
+                "residual_df": 4997.6745832225479,
+                "gcv_score": 442026487.54907411,
+                "selected_penalties": [2267.7467883612699]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 1.3225014664719481e-05,
+                "adj_r_squared": -0.00018687312801768385,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 1376981545.199852,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 50000,
+            "evppi": 886.09674179311673,
+            "evpi": 11707.955335916666,
+            "evppi_to_evpi_ratio": 0.075683303904894889,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 3.9230417350655244e-05,
+                "adj_r_squared": -0.00016086252163005632,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 899685.73823108105,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.1113034289489282,
+                "adj_r_squared": 0.11095996438553912,
+                "edf": 2.9312733775757165,
+                "residual_df": 4997.068726622424,
+                "gcv_score": 447043699.62072515,
+                "selected_penalties": [492.9006677949165]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.020430663130328153,
+                "adj_r_squared": 0.020234650533122345,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 1422319039.6581583,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 100000,
+            "evppi": 0,
+            "evpi": 6012.4146196773236,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 2.1033694388994384e-05,
+                "adj_r_squared": -0.0001790628857705201,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 3359274.4042370897,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.34059582466549843,
+                "adj_r_squared": 0.34029465132281311,
+                "edf": 3.2821787682988628,
+                "residual_df": 4996.7178212317012,
+                "gcv_score": 460346621.7232492,
+                "selected_penalties": [267.52217270515507]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.072101250970561082,
+                "adj_r_squared": 0.071915577698751343,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 1565149525.7285874,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 150000,
+            "evppi": 0,
+            "evpi": 1464.2145074924474,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 1.5896368535162075e-05,
+                "adj_r_squared": -0.00018420123960738444,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 7434114.539732134,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.531021233036435,
+                "adj_r_squared": 0.53078157159238948,
+                "edf": 3.553325884599138,
+                "residual_df": 4996.446674115401,
+                "gcv_score": 481954582.91055489,
+                "selected_penalties": [176.63541237095785]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.13254730226617328,
+                "adj_r_squared": 0.13237372429692074,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 1805473003.4111383,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 200000,
+            "evppi": 0,
+            "evpi": 359.37250727017846,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 1.355111436351919e-05,
+                "adj_r_squared": -0.00018654696306619201,
+                "edf": 2.0001037227581522,
+                "residual_df": 4997.9998962772415,
+                "gcv_score": 13124206.144716144,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.65685253450036674,
+                "adj_r_squared": 0.65666099737120409,
+                "edf": 3.7887717426589989,
+                "residual_df": 4996.2112282573407,
+                "gcv_score": 511873369.68053406,
+                "selected_penalties": [126.80516832812982]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.18692778845602009,
+                "adj_r_squared": 0.18672335125478523,
+                "edf": 2.2566222951930355,
+                "residual_df": 4997.7433777048072,
+                "gcv_score": 2143260806.0769513,
+                "selected_penalties": [3020.8036569593451]
+              }
+            ]
+          }
+        ]
+      },
+      "poly_deg3_joint01": {
+        "parameter_names": ["hr_targeted", "hr_combo"],
+        "n_draws": 5000,
+        "points": [
+          {
+            "wtp": 0,
+            "evppi": 0,
+            "evpi": 0.28975368434489529,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00055010158697299527,
+                "adj_r_squared": -0.0012525134602647814,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 55507.727325205153,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.0012323789425978671,
+                "adj_r_squared": -0.00056900554427929961,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 443137724.6358096,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.00058195492524226733,
+                "adj_r_squared": -0.001220602671085036,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 1380614544.3649604,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 50000,
+            "evppi": 891.14318314058937,
+            "evpi": 11707.955335916666,
+            "evppi_to_evpi_ratio": 0.076114330604492172,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00064970318187551612,
+                "adj_r_squared": -0.0011527322232072201,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 902021.7593801904,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.11176514471289234,
+                "adj_r_squared": 0.11016311791978939,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 448078224.91646779,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.044944165702884731,
+                "adj_r_squared": 0.043221620109963999,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 1391175747.2380457,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 100000,
+            "evppi": 231.71165278386039,
+            "evpi": 6012.4146196773236,
+            "evppi_to_evpi_ratio": 0.038538867899349225,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.0006012771645962367,
+                "adj_r_squared": -0.0012012455820007428,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 3368098.6261120383,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.34093387498404415,
+                "adj_r_squared": 0.33974517856617981,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 461350308.27623159,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.15939239948586215,
+                "adj_r_squared": 0.1578762735530711,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 1422459635.5957541,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 150000,
+            "evppi": 22.070444249604552,
+            "evpi": 1464.2145074924474,
+            "evppi_to_evpi_ratio": 0.015073231508545474,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.0005833139347114491,
+                "adj_r_squared": -0.0012192412104965467,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 7453738.3275207914,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.53126067668258381,
+                "adj_r_squared": 0.53041525505736198,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 482953974.71510106,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.29384793585100188,
+                "adj_r_squared": 0.29257431489361896,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 1474466209.4380925,
+                "selected_penalties": []
+              }
+            ]
+          },
+          {
+            "wtp": 200000,
+            "evppi": 6.2269514053426542,
+            "evpi": 359.37250727017846,
+            "evppi_to_evpi_ratio": 0.017327289315042661,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00057407142390908383,
+                "adj_r_squared": -0.0012285003911580716,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 13158940.863606339,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.6570258855440535,
+                "adj_r_squared": 0.65640729495685846,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 512889224.23307866,
+                "selected_penalties": []
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.41486986201150866,
+                "adj_r_squared": 0.4138145170732529,
+                "edf": 10,
+                "residual_df": 4990,
+                "gcv_score": 1547195468.7650511,
+                "selected_penalties": []
+              }
+            ]
+          }
+        ]
+      },
+      "gam_auto_gcv_joint01": {
+        "parameter_names": ["hr_targeted", "hr_combo"],
+        "n_draws": 5000,
+        "points": [
+          {
+            "wtp": 0,
+            "evppi": 0,
+            "evpi": 0.28975368434489529,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00031933598075628566,
+                "adj_r_squared": -0.00028097938036153458,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 55387.27069830757,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.00069033294606424267,
+                "adj_r_squared": 9.0240371267258368e-05,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 442313925.47709543,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.00010173100624066844,
+                "adj_r_squared": -0.00049871502821474678,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 1377962279.2120163,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 50000,
+            "evppi": 904.13200980887882,
+            "evpi": 11707.955335916666,
+            "evppi_to_evpi_ratio": 0.077223732399735068,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00022893866842832455,
+                "adj_r_squared": -0.00040082671556262994,
+                "edf": 4.1469357786384835,
+                "residual_df": 4995.8530642213618,
+                "gcv_score": 900288.30412012956,
+                "selected_penalties": [2987.1550449492647, 8886110.5205078721, 8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.11126876950755049,
+                "adj_r_squared": 0.11065121424818636,
+                "edf": 4.4712576112097304,
+                "residual_df": 4995.5287423887903,
+                "gcv_score": 447336810.27342588,
+                "selected_penalties": [796.96711704577478, 8879958.8352414463, 8879958.8352414463]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.044480632572094003,
+                "adj_r_squared": 0.043906836384212777,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 1388509914.6161702,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 100000,
+            "evppi": 223.06965936180438,
+            "evpi": 6012.4146196773236,
+            "evppi_to_evpi_ratio": 0.037101509704893933,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00019699350416924055,
+                "adj_r_squared": -0.00043279200238699467,
+                "edf": 4.1469357786384835,
+                "residual_df": 4995.8530642213618,
+                "gcv_score": 3361570.520437445,
+                "selected_penalties": [2987.1550449492647, 8886110.5205078721, 8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.34059044418178042,
+                "adj_r_squared": 0.34007176483248858,
+                "edf": 4.9290303535079136,
+                "residual_df": 4995.0709696464919,
+                "gcv_score": 460653978.75579554,
+                "selected_penalties": [317.3489342525956, 8861537.8136543632, 8861537.8136543632]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.15895946804635275,
+                "adj_r_squared": 0.1584544172147957,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 1419775966.1433134,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 150000,
+            "evppi": 21.740645823913322,
+            "evpi": 1464.2145074924474,
+            "evppi_to_evpi_ratio": 0.014847992362229386,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00018641290741927552,
+                "adj_r_squared": -0.00044337926395643379,
+                "edf": 4.1469357786384835,
+                "residual_df": 4995.8530642213618,
+                "gcv_score": 7439236.3804727197,
+                "selected_penalties": [2987.1550449492647, 8886110.5205078721, 8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.53103272658708001,
+                "adj_r_squared": 0.53063064831314621,
+                "edf": 5.2823189971207594,
+                "residual_df": 4994.7176810028795,
+                "gcv_score": 482276491.90028429,
+                "selected_penalties": [187.27448232734494, 1199278.7299228667, 1199278.7299228667]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.29344776091878244,
+                "adj_r_squared": 0.29302347126527717,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 1471760433.7934628,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 200000,
+            "evppi": 5.8282739966691652,
+            "evpi": 359.37250727017846,
+            "evppi_to_evpi_ratio": 0.016217918395987463,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00018120349683525827,
+                "adj_r_squared": -0.00044859195599822321,
+                "edf": 4.1469357786384835,
+                "residual_df": 4995.8530642213618,
+                "gcv_score": 13133285.88422597,
+                "selected_penalties": [2987.1550449492647, 8886110.5205078721, 8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.6568731068300373,
+                "adj_r_squared": 0.65655833285548582,
+                "edf": 5.5817244944847868,
+                "residual_df": 4994.4182755055153,
+                "gcv_score": 512210242.03049463,
+                "selected_penalties": [125.84563019546997, 1199278.7299228667, 1199278.7299228667]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.41449767275386629,
+                "adj_r_squared": 0.41414607443485618,
+                "edf": 4.0001335145722159,
+                "residual_df": 4995.9998664854274,
+                "gcv_score": 1544463317.5666089,
+                "selected_penalties": [8886110.5205078721, 8886110.5205078721, 8886110.5205078721]
+              }
+            ]
+          }
+        ]
+      },
+      "gp_sor_joint01": {
+        "parameter_names": ["hr_targeted", "hr_combo"],
+        "n_draws": 5000,
+        "points": [
+          {
+            "wtp": 0,
+            "evppi": 0,
+            "evpi": 0.28975368434489529,
+            "evppi_to_evpi_ratio": 0,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 0.00023513760221749447,
+                "adj_r_squared": -0.00016503372226805979,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 55369.767689323249,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.00057274785460359467,
+                "adj_r_squared": 0.00017271166383470149,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 442188934.75465304,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 7.6931180729045145e-05,
+                "adj_r_squared": -0.00032330346831987988,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 1377444977.6413636,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 50000,
+            "evppi": 965.34680837958103,
+            "evpi": 11707.955335916666,
+            "evppi_to_evpi_ratio": 0.082452211396653735,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 3.9703991001394101e-05,
+                "adj_r_squared": -0.00036054555880493666,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 900045.44651970628,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.11070620372145568,
+                "adj_r_squared": 0.11034207746317815,
+                "edf": 3.0460304112598355,
+                "residual_df": 4996.9539695887397,
+                "gcv_score": 447364670.72390318,
+                "selected_penalties": [23661.447872751989]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.044382286191125275,
+                "adj_r_squared": 0.043999785444579831,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 1388097083.3626823,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 100000,
+            "evppi": 212.49972785804886,
+            "evpi": 6012.4146196773236,
+            "evppi_to_evpi_ratio": 0.035343491974519442,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 2.2560051427533701e-05,
+                "adj_r_squared": -0.00037769636050555278,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 3360613.9561085594,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.3400705946436815,
+                "adj_r_squared": 0.33963609945895368,
+                "edf": 4.2891583362967127,
+                "residual_df": 4995.7108416637029,
+                "gcv_score": 460899047.59312052,
+                "selected_penalties": [508.27250359136747]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.15876618687149957,
+                "adj_r_squared": 0.15842947004751118,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 1419533918.5094438,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 150000,
+            "evppi": 20.605184063382868,
+            "evpi": 1464.2145074924474,
+            "evppi_to_evpi_ratio": 0.014072517351757732,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 1.7918568808616975e-05,
+                "adj_r_squared": -0.00038233970094947445,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 7437075.2964558667,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.53067119928968964,
+                "adj_r_squared": 0.53024102239524673,
+                "edf": 5.5777822199060392,
+                "residual_df": 4994.4222177800939,
+                "gcv_score": 482705386.60643351,
+                "selected_penalties": [174.96708329995431]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.29316726106113988,
+                "adj_r_squared": 0.29288434034250943,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 1471755483.0816574,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          },
+          {
+            "wtp": 200000,
+            "evppi": 6.0664883310946704,
+            "evpi": 359.37250727017846,
+            "evppi_to_evpi_ratio": 0.016880780272192183,
+            "standard_error": null,
+            "cv_evppi": null,
+            "diagnostics": [
+              {
+                "strategy_index": 1,
+                "r_squared": 1.5847902268717462e-05,
+                "adj_r_squared": -0.00038441119630583387,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 13129429.467561662,
+                "selected_penalties": [8886110.5205078721]
+              },
+              {
+                "strategy_index": 2,
+                "r_squared": 0.65660507419109337,
+                "adj_r_squared": 0.65622284023196853,
+                "edf": 6.5582155689281896,
+                "residual_df": 4993.4417844310719,
+                "gcv_score": 512810860.01144773,
+                "selected_penalties": [98.110739097589217]
+              },
+              {
+                "strategy_index": 3,
+                "r_squared": 0.41415006858942705,
+                "adj_r_squared": 0.41391557310771931,
+                "edf": 3.0001263628057777,
+                "residual_df": 4996.9998736371945,
+                "gcv_score": 1544761777.0793006,
+                "selected_penalties": [8886110.5205078721]
+              }
+            ]
+          }
+        ]
+      },
+      "single_param_sweep_100k": [
+        {
+          "param_index": 0,
+          "param_name": "hr_targeted",
+          "evppi_100k": 0,
+          "evppi_to_evpi_ratio": 0
+        },
+        {
+          "param_index": 1,
+          "param_name": "hr_combo",
+          "evppi_100k": 4.7293595805431625,
+          "evppi_to_evpi_ratio": 0.00078659904209949167
+        },
+        {
+          "param_index": 2,
+          "param_name": "cost_targeted",
+          "evppi_100k": 8.2177420413032483,
+          "evppi_to_evpi_ratio": 0.0013667956322254238
+        },
+        {
+          "param_index": 3,
+          "param_name": "cost_combo",
+          "evppi_100k": 3561.3939937705745,
+          "evppi_to_evpi_ratio": 0.59234005288239899
+        },
+        {
+          "param_index": 4,
+          "param_name": "cost_acute_toll",
+          "evppi_100k": 0,
+          "evppi_to_evpi_ratio": 0
+        },
+        {
+          "param_index": 5,
+          "param_name": "u_stable",
+          "evppi_100k": 0,
+          "evppi_to_evpi_ratio": 0
+        },
+        {
+          "param_index": 6,
+          "param_name": "u_progressed",
+          "evppi_100k": 0,
+          "evppi_to_evpi_ratio": 0
+        },
+        {
+          "param_index": 7,
+          "param_name": "dir_prog_share",
+          "evppi_100k": 0,
+          "evppi_to_evpi_ratio": 0
+        },
+        {
+          "param_index": 8,
+          "param_name": "dir_acute_share",
+          "evppi_100k": 0.54814416971490909,
+          "evppi_to_evpi_ratio": 9.1168724113096367e-05
+        },
+        {
+          "param_index": 9,
+          "param_name": "dir_rem_share",
+          "evppi_100k": 0,
+          "evppi_to_evpi_ratio": 0
+        }
+      ]
+    }
+  },
+  "parity_ms": 1540,
+  "scale_ms_median": 580.00000000000011,
+  "scale_cold_ms": 596.00000000000011,
+  "scale_runs_ms": [580.00000000000011, 597.99999999999989, 555.99999999999966],
+  "scale_n": 100000,
+  "scale_csv_load_ms": 16.000000000000014,
+  "scale_stage_medians_ms": {
+    "ceac_evpi": 39.000000000000142,
+    "evppi_poly": 130.99999999999977,
+    "evppi_gam": 405.00000000000023
+  },
+  "scale_key_estimates": {
+    "optimal_strategy_100k": 3,
+    "ceaf_100k": 0.75885000000000002,
+    "evpi_100k": 5736.2723406008636,
+    "evppi_poly_100k": 220.07284493045154,
+    "evppi_gam_100k": 218.00192662897868,
+    "frontier": {
+      "frontier_indices": [0, 2, 3],
+      "rows": [
+        {
+          "strategy_index": 0,
+          "strategy_name": "Strategy_0",
+          "expected_cost": 104230.67043994015,
+          "expected_qaly": 6.5134129203476654,
+          "status": "undominated",
+          "incremental_cost": null,
+          "incremental_qaly": null,
+          "icer": null,
+          "comparator_index": null
+        },
+        {
+          "strategy_index": 1,
+          "strategy_name": "Strategy_1",
+          "expected_cost": 121175.52867674515,
+          "expected_qaly": 6.8885986049269583,
+          "status": "extendedly_dominated",
+          "incremental_cost": null,
+          "incremental_qaly": null,
+          "icer": null,
+          "comparator_index": null
+        },
+        {
+          "strategy_index": 2,
+          "strategy_name": "Strategy_2",
+          "expected_cost": 148075.00705395298,
+          "expected_qaly": 7.5519515248612139,
+          "status": "undominated",
+          "incremental_cost": 43844.336614012835,
+          "incremental_qaly": 1.0385386045135485,
+          "icer": 42217.339272187695,
+          "comparator_index": 0
+        },
+        {
+          "strategy_index": 3,
+          "strategy_name": "Strategy_3",
+          "expected_cost": 193193.0901403676,
+          "expected_qaly": 8.2290753328457189,
+          "status": "undominated",
+          "incremental_cost": 45118.083086414612,
+          "incremental_qaly": 0.677123807984505,
+          "icer": 66631.954975429064,
+          "comparator_index": 2
+        }
+      ]
+    }
+  }
+}
+

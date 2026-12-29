@@ -1,0 +1,89 @@
+{
+  "command": "bench",
+  "input_mode": "matched_psa_draws",
+  "threads": 18,
+  "warm_runs": 3,
+  "n_draws": 100000,
+  "n_microsim": 0,
+  "n_wtp_points": 21,
+  "csv_load_ms": 187.090834,
+  "cold_ms": 202.81229100000002,
+  "warm_runs_ms": [
+    161.820083,
+    161.964917,
+    163.198125
+  ],
+  "median_ms": 161.964917,
+  "min_ms": 161.820083,
+  "max_ms": 163.198125,
+  "stage_medians_ms": {
+    "cohort": 0,
+    "psa": 0,
+    "microsim": 0,
+    "ceac_evpi": 3.118208,
+    "evppi_poly": 39.189792000000004,
+    "evppi_gam": 119.661
+  },
+  "key_estimates": {
+    "optimal_strategy_100k": 3,
+    "ceaf_100k": 0.75885,
+    "evpi_100k": 5736.272340600868,
+    "evppi_poly_100k": 220.07284493045128,
+    "evppi_gam_100k": 218.0019266289873,
+    "microsim_mean_cost_0": null,
+    "microsim_mean_qaly_0": null,
+    "frontier": {
+      "frontier_indices": [
+        0,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "strategy_index": 0,
+          "strategy_name": "Strategy_0",
+          "expected_cost": 104230.6704399409,
+          "expected_qaly": 6.5134129203476885,
+          "status": "undominated",
+          "incremental_cost": null,
+          "incremental_qaly": null,
+          "icer": null,
+          "comparator_index": null
+        },
+        {
+          "strategy_index": 1,
+          "strategy_name": "Strategy_1",
+          "expected_cost": 121175.52867674209,
+          "expected_qaly": 6.888598604927047,
+          "status": "extendedly_dominated",
+          "incremental_cost": null,
+          "incremental_qaly": null,
+          "icer": null,
+          "comparator_index": null
+        },
+        {
+          "strategy_index": 2,
+          "strategy_name": "Strategy_2",
+          "expected_cost": 148075.00705395557,
+          "expected_qaly": 7.551951524861186,
+          "status": "undominated",
+          "incremental_cost": 43844.33661401467,
+          "incremental_qaly": 1.0385386045134979,
+          "icer": 42217.339272191515,
+          "comparator_index": 0
+        },
+        {
+          "strategy_index": 3,
+          "strategy_name": "Strategy_3",
+          "expected_cost": 193193.0901403662,
+          "expected_qaly": 8.229075332845783,
+          "status": "undominated",
+          "incremental_cost": 45118.083086410625,
+          "incremental_qaly": 0.6771238079845965,
+          "icer": 66631.95497541418,
+          "comparator_index": 2
+        }
+      ]
+    }
+  }
+}
