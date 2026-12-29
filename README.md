@@ -307,7 +307,86 @@ fn main() -> Result<()> {
 
 ---
 
-## 5. Numerical Parity & Verification
+## 5. Python, R & Stata Wrappers (Zero Extra Crates)
+
+PhD researchers and health economists can call the compiled `markovcea` binary (`markovcea-cli`) directly from Python, R, or Stata with zero FFI crates or build toolchains beyond `cargo build --release`. All three wrappers resolve the binary automatically from an explicit path argument, `MARKOVCEA_BIN`, `$CARGO_TARGET_DIR/release/markovcea`, repo-local `target/release/markovcea`, or `PATH`, and exchange data at full IEEE-754 double precision via temporary RFC-4180 CSV and JSON files.
+
+| Language | Wrapper | Runtime Dependencies | Return Type |
+| :--- | :--- | :--- | :--- |
+| **Python** | [`wrappers/python/markovcea_py.py`](wrappers/python/markovcea_py.py) | stdlib + NumPy | `MarkovCeaResult` dataclass with NumPy arrays (`icer`, `ceac_probs`, `evpi`, `evppi_gam`, `evppi_poly`, ...) |
+| **R** | [`wrappers/r/markovcea.R`](wrappers/r/markovcea.R) | base R + `data.table` (`jsonlite` optional; embedded base-R JSON parser fallback) | S3 `markovcea_result` list of tidy `data.frame`s (`frontier`, `nmb`, `ceac`, `ceac_long`, `evpi`, `evppi`) |
+| **Stata** | [`wrappers/stata/markovcea.ado`](wrappers/stata/markovcea.ado) | base Stata 15+ & Mata (zero SSC packages) | `e()` and `r()` scalars (`evpi_ref`, `ceaf_ref`, `evppi_gam_ref`, `evppi_poly_ref`, ...) & matrices (`frontier`, `nmb`, `ceac`, `evpi`, `evppi`) |
+
+### Python
+
+```python
+import numpy as np
+from wrappers.python.markovcea_py import estimate_psa, estimate_model
+
+# Matched-draw PSA arrays: costs (N, D), qalys (N, D), optional params (N, P)
+res = estimate_psa(
+    costs,
+    qalys,
+    params,
+    wtp=[0.0, 50_000.0, 100_000.0, 150_000.0],
+    strategy_names=["Standard of Care", "Targeted", "Combo"],
+    param_names=["hr_trt", "cost_drug"],
+)
+print(res.summary())
+print(res.icer, res.ceaf_prob, res.evpi, res.evppi_gam)
+
+# Or run the built-in 5-state oncology Markov model directly:
+model_res = estimate_model(draws=10_000, microsim=0, wtp=[0.0, 50_000.0, 100_000.0])
+```
+
+Run the embedded doctests and example directly:
+
+```bash
+python3 wrappers/python/markovcea_py.py --doctest
+python3 wrappers/python/markovcea_py.py
+```
+
+### R
+
+```r
+source("wrappers/r/markovcea.R")
+
+# Marshals matrices/data.frames via data.table::fwrite() -> markovcea -> tidy data.frames
+res <- markovcea_estimate(
+  costs = costs,
+  qalys = qalys,
+  params = params,
+  wtp = c(0, 50000, 100000, 150000)
+)
+print(res)
+res$frontier   # data.frame of expected cost/QALY, dominance status, ICERs
+res$ceac_long  # long data.frame ready for ggplot2
+res$evpi       # exact opportunity-loss EVPI and MCSE by WTP
+res$evppi      # SOB (2014) GAM auto-GCV & degree-3 polynomial EVPPI
+```
+
+### Stata
+
+```stata
+adopath ++ "wrappers/stata"
+
+* Matched-draw PSA variables in memory (supports standard [if] [in] qualifiers)
+markovcea, costs(c_soc c_targ c_combo) qalys(q_soc q_targ q_combo) ///
+    params(hr_trt cost_drug) wtp(0 50000 100000 150000)
+
+* Read scalars and matrices from either e() or r()
+display e(evpi_ref) " / " e(ceaf_ref) " / " e(evppi_gam_ref)
+display r(evpi_100k) " / " r(evppi_poly_100k)
+matlist e(frontier)
+matlist e(evpi)
+
+* Or run the built-in 5-state oncology Markov model (no dataset required)
+markovcea, model draws(10000) wtp(0 50000 100000)
+```
+
+---
+
+## 6. Numerical Parity & Verification
 
 ### Cross-Language Parity Summary (from [`benchmarks/results.json`](benchmarks/results.json))
 
@@ -348,7 +427,7 @@ python3 benchmarks/compare_parity.py
 
 ---
 
-## 6. Honest Limitations & Engineering Notes
+## 7. Honest Limitations & Engineering Notes
 
 - **Where Rust wins most.** Tight inner reductions and decision-table evaluations (`ceac_evpi`: **7.13x** vs Python, **10.81x** vs R, **24.25x** vs StataNow on same-host benchmarks), lock-free multi-core Monte Carlo simulation loops, and single-binary deployment with zero external runtime dependencies.
 - **Where BLAS-backed engines stay close.** Tall-skinny `100,000 × q` dense linear algebra inside `evppi_poly` (`1.23x` vs NumPy on `ms5`) and `evppi_gam` (`1.31x` vs NumPy on `ms5`) narrows the gap because NumPy/SciPy delegates to Apple Accelerate AMX BLAS/LAPACK whereas `markovcea-core` executes all Householder QR and Gram reductions in pure zero-dependency Rust `std`.
