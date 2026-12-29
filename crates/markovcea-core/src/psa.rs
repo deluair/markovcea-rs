@@ -218,6 +218,29 @@ fn resolve_thread_count(requested: usize, max_work: usize) -> usize {
     base.clamp(1, max_work.max(1))
 }
 
+/// Pre-allocated per-worker scratch buffers for zero-allocation correlated PSA sampling.
+struct PsaSamplerScratch {
+    z: Vec<f64>,
+    y: Vec<f64>,
+    u: Vec<f64>,
+    u_block: Vec<f64>,
+    z_block: Vec<f64>,
+    simplex_buf: Vec<f64>,
+}
+
+impl PsaSamplerScratch {
+    fn new(p: usize, max_dir_len: usize) -> Self {
+        Self {
+            z: vec![0.0; p],
+            y: vec![0.0; p],
+            u: vec![0.0; p],
+            u_block: vec![0.0; max_dir_len],
+            z_block: vec![0.0; max_dir_len],
+            simplex_buf: vec![0.0; max_dir_len],
+        }
+    }
+}
+
 /// Generates an `N x P` matrix of Cholesky-correlated PSA parameter draws in parallel
 /// using `std::thread::scope`.
 pub fn generate_correlated_parameters(config: &PsaConfig) -> Result<Matrix> {
@@ -289,29 +312,26 @@ pub fn generate_correlated_parameters(config: &PsaConfig) -> Result<Matrix> {
             let seed = config.seed;
 
             handles.push(scope.spawn(move || -> Option<MarkovceaError> {
-                let mut z = vec![0.0; p];
-                let mut y = vec![0.0; p];
-                let mut u = vec![0.0; p];
-                let mut u_block = vec![0.0; max_dir_len];
-                let mut z_block = vec![0.0; max_dir_len];
-                let mut simplex_buf = vec![0.0; max_dir_len];
+                let mut scratch = PsaSamplerScratch::new(p, max_dir_len);
 
                 for (local_row, row_out) in chunk_slice.chunks_exact_mut(p).enumerate() {
                     let draw_id = (start_draw + local_row) as u64;
                     let mut rng = Xoshiro256PlusPlus::seed_from_u64(seed_for_index(seed, draw_id));
 
                     if let Some(l_mat) = chol_ref {
-                        for zi in &mut z {
+                        for zi in &mut scratch.z {
                             *zi = rng.next_standard_normal();
                         }
                         let l_slice = l_mat.as_slice();
                         for i in 0..p {
                             let row_base = i * p;
-                            let sum =
-                                dot_unrolled4(&l_slice[row_base..row_base + i + 1], &z[..i + 1]);
-                            y[i] = sum;
+                            let sum = dot_unrolled4(
+                                &l_slice[row_base..row_base + i + 1],
+                                &scratch.z[..i + 1],
+                            );
+                            scratch.y[i] = sum;
                             match normal_cdf(sum) {
-                                Ok(cdf) => u[i] = cdf.clamp(1.0e-15, 1.0 - 1.0e-15),
+                                Ok(cdf) => scratch.u[i] = cdf.clamp(1.0e-15, 1.0 - 1.0e-15),
                                 Err(e) => return Some(e),
                             }
                         }
@@ -322,13 +342,19 @@ pub fn generate_correlated_parameters(config: &PsaConfig) -> Result<Matrix> {
                             }
                             let val = match params_ref[j] {
                                 CompiledDistribution::Fixed { value } => Ok(value),
-                                CompiledDistribution::Normal { mean, sd } => Ok(mean + sd * y[j]),
+                                CompiledDistribution::Normal { mean, sd } => {
+                                    Ok(mean + sd * scratch.y[j])
+                                }
                                 CompiledDistribution::LogNormal { mean_log, sd_log } => {
-                                    Ok((mean_log + sd_log * y[j]).exp())
+                                    Ok((mean_log + sd_log * scratch.y[j]).exp())
                                 }
                                 ref dist => {
-                                    let z_hint = if y[j].abs() < 7.8 { Some(y[j]) } else { None };
-                                    dist.inv_cdf_fast_with_z(u[j], z_hint)
+                                    let z_hint = if scratch.y[j].abs() < 7.8 {
+                                        Some(scratch.y[j])
+                                    } else {
+                                        None
+                                    };
+                                    dist.inv_cdf_fast_with_z(scratch.u[j], z_hint)
                                 }
                             };
                             match val {
@@ -340,17 +366,19 @@ pub fn generate_correlated_parameters(config: &PsaConfig) -> Result<Matrix> {
                         for block in dirichlet_ref {
                             let k_len = block.param_indices.len();
                             for (pos, &idx) in block.param_indices.iter().enumerate() {
-                                u_block[pos] = u[idx];
-                                z_block[pos] = y[idx];
+                                scratch.u_block[pos] = scratch.u[idx];
+                                scratch.z_block[pos] = scratch.y[idx];
                             }
                             match block.transform_uniforms_with_z_into(
-                                &u_block[..k_len],
-                                &z_block[..k_len],
-                                &mut simplex_buf[..k_len],
+                                &scratch.u_block[..k_len],
+                                &scratch.z_block[..k_len],
+                                &mut scratch.simplex_buf[..k_len],
                             ) {
                                 Ok(()) => {
-                                    for (&idx, &val) in
-                                        block.param_indices.iter().zip(simplex_buf[..k_len].iter())
+                                    for (&idx, &val) in block
+                                        .param_indices
+                                        .iter()
+                                        .zip(scratch.simplex_buf[..k_len].iter())
                                     {
                                         row_out[idx] = val;
                                     }
@@ -370,11 +398,15 @@ pub fn generate_correlated_parameters(config: &PsaConfig) -> Result<Matrix> {
                         }
                         for block in dirichlet_ref {
                             let k_len = block.alphas.len();
-                            match rng.next_dirichlet_into(&block.alphas, &mut simplex_buf[..k_len])
-                            {
+                            match rng.next_dirichlet_into(
+                                &block.alphas,
+                                &mut scratch.simplex_buf[..k_len],
+                            ) {
                                 Ok(()) => {
-                                    for (&idx, &val) in
-                                        block.param_indices.iter().zip(simplex_buf[..k_len].iter())
+                                    for (&idx, &val) in block
+                                        .param_indices
+                                        .iter()
+                                        .zip(scratch.simplex_buf[..k_len].iter())
                                     {
                                         row_out[idx] = val;
                                     }

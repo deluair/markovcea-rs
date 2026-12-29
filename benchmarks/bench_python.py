@@ -1409,6 +1409,7 @@ def main() -> None:
         "scipy_version": sys.modules["scipy"].__version__,
         "pandas_version": pd.__version__,
         "peak_rss_mb": peak_rss_mb(),
+        "scale_ms_median": float(scale["median_ms"]),
         "parity": parity,
         "scale": scale,
         "scale_end_to_end": e2e,

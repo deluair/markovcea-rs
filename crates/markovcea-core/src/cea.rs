@@ -30,6 +30,75 @@ pub(crate) fn column_means_row_major(slice: &[f64], n: usize, d_count: usize) ->
     sums
 }
 
+/// Multi-core Neumaier-compensated column means for row-major `n x d_count` buffers.
+pub(crate) fn column_means_row_major_parallel(
+    slice: &[f64],
+    n: usize,
+    d_count: usize,
+    n_threads: usize,
+) -> Vec<f64> {
+    if n == 0 || d_count == 0 {
+        return vec![0.0; d_count];
+    }
+    let base = if n_threads == 0 {
+        std::thread::available_parallelism()
+            .map(|p| p.get())
+            .unwrap_or(1)
+    } else {
+        n_threads
+    };
+    let threads = base.clamp(1, (n / 4096).max(1));
+    if threads <= 1 || n * d_count < 65_536 {
+        return column_means_row_major(slice, n, d_count);
+    }
+    let rows_per_chunk = n.div_ceil(threads);
+    let partials: Vec<(Vec<f64>, Vec<f64>)> = std::thread::scope(|scope| {
+        let handles: Vec<_> = slice[..n * d_count]
+            .chunks(rows_per_chunk * d_count)
+            .map(|chunk| {
+                scope.spawn(move || {
+                    let mut sums = vec![0.0; d_count];
+                    let mut comps = vec![0.0; d_count];
+                    for row in chunk.chunks_exact(d_count) {
+                        for ((s, c), &x) in sums.iter_mut().zip(comps.iter_mut()).zip(row.iter()) {
+                            let cur = *s;
+                            let t = cur + x;
+                            if cur.abs() >= x.abs() {
+                                *c += (cur - t) + x;
+                            } else {
+                                *c += (x - t) + cur;
+                            }
+                            *s = t;
+                        }
+                    }
+                    (sums, comps)
+                })
+            })
+            .collect();
+        handles.into_iter().filter_map(|h| h.join().ok()).collect()
+    });
+    let mut sums = vec![0.0; d_count];
+    let mut comps = vec![0.0; d_count];
+    for (p_sums, p_comps) in partials {
+        for j in 0..d_count {
+            let x = p_sums[j] + p_comps[j];
+            let cur = sums[j];
+            let t = cur + x;
+            if cur.abs() >= x.abs() {
+                comps[j] += (cur - t) + x;
+            } else {
+                comps[j] += (x - t) + cur;
+            }
+            sums[j] = t;
+        }
+    }
+    let inv_n = 1.0 / (n as f64);
+    for (s, &c) in sums.iter_mut().zip(comps.iter()) {
+        *s = (*s + c) * inv_n;
+    }
+    sums
+}
+
 /// Dominance classification of a strategy on the expected `(Effectiveness, Cost)` plane.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DominanceStatus {
@@ -431,8 +500,8 @@ pub fn compute_ceac_ceaf_with_threads(
     let c_slice = draws.costs.as_slice();
     let e_slice = draws.qalys.as_slice();
 
-    let mean_c = column_means_row_major(c_slice, n, d_count);
-    let mean_e = column_means_row_major(e_slice, n, d_count);
+    let mean_c = column_means_row_major_parallel(c_slice, n, d_count, n_threads);
+    let mean_e = column_means_row_major_parallel(e_slice, n, d_count, n_threads);
 
     let k_wtp = wtp_grid.len();
     let threads = if n_threads == 0 {

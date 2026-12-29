@@ -8,8 +8,8 @@ use crate::linalg::{
 };
 use crate::mortality::{
     apply_background_mortality_flat, apply_background_mortality_to_matrix,
-    competing_risks_to_probs, competing_risks_to_probs_flat, generator_to_probs,
-    MortalityCombination, MortalityModel,
+    competing_risk_stay_and_scale, competing_risks_to_probs, competing_risks_to_probs_flat,
+    generator_to_probs, MortalityCombination, MortalityModel,
 };
 
 /// Within-cycle quadrature correction method for integrating continuous state occupancy
@@ -1288,6 +1288,7 @@ pub struct CohortWorkspace {
     next_occ: Vec<f64>,
     p_flat: Vec<f64>,
     work_flat: Vec<f64>,
+    static_row_htot: Vec<f64>,
     quad_w: Vec<f64>,
     cost_weights: Vec<f64>,
     qaly_weights: Vec<f64>,
@@ -1310,6 +1311,7 @@ impl CohortWorkspace {
         if self.cur_occ.len() < s {
             self.cur_occ.resize(s, 0.0);
             self.next_occ.resize(s, 0.0);
+            self.static_row_htot.resize(s, 0.0);
         }
         let ss = s * s;
         if self.p_flat.len() < ss {
@@ -1584,6 +1586,7 @@ fn build_transition_matrix_cached_bg_flat(
     age_t: f64,
     q_bg_t: f64,
     mu_bg_t: f64,
+    static_row_htot: &mut [f64],
     work_flat: &mut [f64],
     out_flat: &mut [f64],
 ) -> Result<()> {
@@ -1714,6 +1717,62 @@ fn build_transition_matrix_cached_bg_flat(
                         }
                     }
                 }
+                if is_static_h
+                    && matches!(mortality_combination, MortalityCombination::AdditiveHazard)
+                {
+                    for (i, htot_slot) in static_row_htot.iter_mut().enumerate().take(s) {
+                        let row_base = i * s;
+                        let mut h_tot = 0.0;
+                        for j in 0..s {
+                            if i == j {
+                                continue;
+                            }
+                            let hij = base_slice[row_base + j];
+                            if !hij.is_finite() || hij < 0.0 {
+                                return Err(MarkovceaError::InvalidParameter {
+                                    context: format!("competing_risks_to_probs H[{i},{j}]"),
+                                    detail: format!(
+                                        "off-diagonal hazard must be finite and >= 0, got {hij}"
+                                    ),
+                                });
+                            }
+                            h_tot += hij;
+                        }
+                        *htot_slot = h_tot;
+                    }
+                }
+            }
+            if is_static_h && matches!(mortality_combination, MortalityCombination::AdditiveHazard)
+            {
+                let dead_opt = if has_bg { model.dead_state } else { None };
+                for i in 0..s {
+                    let row_base = i * s;
+                    let is_dead = dead_opt == Some(i);
+                    let add_bg = if dead_opt.is_some() && !is_dead {
+                        mu_bg_t
+                    } else {
+                        0.0
+                    };
+                    let h_tot = static_row_htot[i] + add_bg;
+                    let x = h_tot * dt;
+                    if x == 0.0 {
+                        out_flat[row_base..row_base + s].fill(0.0);
+                        out_flat[row_base + i] = 1.0;
+                        continue;
+                    }
+                    let (stay, scale) = competing_risk_stay_and_scale(x);
+                    for j in 0..s {
+                        out_flat[row_base + j] = (base_slice[row_base + j] * dt) * scale;
+                    }
+                    if let Some(dead) = dead_opt {
+                        if !is_dead {
+                            out_flat[row_base + dead] =
+                                ((base_slice[row_base + dead] + mu_bg_t) * dt) * scale;
+                        }
+                    }
+                    out_flat[row_base + i] = stay;
+                }
+                return Ok(());
             }
             work_flat[..s * s].copy_from_slice(base_slice);
             if has_bg {
@@ -1803,6 +1862,7 @@ fn evaluate_prepared_strategy_totals(
             age_t,
             q_bg_t,
             mu_bg_t,
+            &mut ws.static_row_htot[..s],
             &mut ws.work_flat[..s * s],
             &mut ws.p_flat[..s * s],
         )?;

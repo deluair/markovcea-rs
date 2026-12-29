@@ -2080,7 +2080,7 @@ fn cmd_bench(args: &[String]) -> Result<()> {
     };
     let csv_load_ms = t_load.elapsed().as_secs_f64() * 1_000.0;
 
-    let (mode, n_draws, n_microsim, cold, warms) = match parsed {
+    let (mode, n_draws, n_microsim, cold, warms, single_thread_ms) = match parsed {
         ParsedInput::MatchedPsaDraws { draws, .. } => {
             let cold = run_bench_iteration_matched(&draws, opts.seed, n_threads, &wtp_grid)?;
             let mut warms = Vec::with_capacity(opts.runs);
@@ -2089,12 +2089,24 @@ fn cmd_bench(args: &[String]) -> Result<()> {
                     &draws, opts.seed, n_threads, &wtp_grid,
                 )?);
             }
+            let st_ms = if n_threads > 1 {
+                let mut st_runs = Vec::with_capacity(opts.runs.min(3));
+                for _ in 0..opts.runs.min(3) {
+                    st_runs.push(
+                        run_bench_iteration_matched(&draws, opts.seed, 1, &wtp_grid)?.total_ms,
+                    );
+                }
+                median_f64(&st_runs)
+            } else {
+                median_f64(&warms.iter().map(|w| w.total_ms).collect::<Vec<_>>())
+            };
             (
                 String::from("matched_psa_draws"),
                 draws.n_draws(),
                 0usize,
                 cold,
                 warms,
+                st_ms,
             )
         }
         ParsedInput::EmpiricalModel(cal) => {
@@ -2109,12 +2121,23 @@ fn cmd_bench(args: &[String]) -> Result<()> {
                     &cal, n_draws, n_microsim, opts.seed, n_threads, &wtp_grid,
                 )?);
             }
-            (cal.source_kind, n_draws, n_microsim, cold, warms)
+            let st_ms = if n_threads > 1 {
+                run_bench_iteration_empirical(&cal, n_draws, n_microsim, opts.seed, 1, &wtp_grid)?
+                    .total_ms
+            } else {
+                median_f64(&warms.iter().map(|w| w.total_ms).collect::<Vec<_>>())
+            };
+            (cal.source_kind, n_draws, n_microsim, cold, warms, st_ms)
         }
     };
 
     let warm_totals: Vec<f64> = warms.iter().map(|w| w.total_ms).collect();
     let median_ms = median_f64(&warm_totals);
+    let scaling_speedup = if median_ms > 0.0 {
+        single_thread_ms / median_ms
+    } else {
+        1.0
+    };
     let min_ms = warm_totals.iter().copied().fold(f64::INFINITY, f64::min);
     let max_ms = warm_totals
         .iter()
@@ -2156,8 +2179,27 @@ fn cmd_bench(args: &[String]) -> Result<()> {
             JsonValue::from_f64_slice(&warm_totals),
         ),
         (String::from("median_ms"), JsonValue::Number(median_ms)),
+        (
+            String::from("scale_ms_median"),
+            JsonValue::Number(median_ms),
+        ),
         (String::from("min_ms"), JsonValue::Number(min_ms)),
         (String::from("max_ms"), JsonValue::Number(max_ms)),
+        (
+            String::from("threads_scaling"),
+            JsonValue::Object(vec![
+                (
+                    String::from("single_thread_ms"),
+                    JsonValue::Number(single_thread_ms),
+                ),
+                (
+                    String::from("multi_thread_ms"),
+                    JsonValue::Number(median_ms),
+                ),
+                (String::from("threads"), JsonValue::Number(n_threads as f64)),
+                (String::from("speedup"), JsonValue::Number(scaling_speedup)),
+            ]),
+        ),
         (
             String::from("stage_medians_ms"),
             JsonValue::Object(vec![

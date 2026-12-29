@@ -6,30 +6,37 @@
   "n_draws": 100000,
   "n_microsim": 0,
   "n_wtp_points": 21,
-  "csv_load_ms": 187.090834,
-  "cold_ms": 202.81229100000002,
+  "csv_load_ms": 183.79383299999998,
+  "cold_ms": 25.023291999999998,
   "warm_runs_ms": [
-    161.820083,
-    161.964917,
-    163.198125
+    22.63275,
+    21.641375,
+    20.917792000000002
   ],
-  "median_ms": 161.964917,
-  "min_ms": 161.820083,
-  "max_ms": 163.198125,
+  "median_ms": 21.641375,
+  "scale_ms_median": 21.641375,
+  "min_ms": 20.917792000000002,
+  "max_ms": 22.63275,
+  "threads_scaling": {
+    "single_thread_ms": 121.815333,
+    "multi_thread_ms": 21.641375,
+    "threads": 18,
+    "speedup": 5.628816699493447
+  },
   "stage_medians_ms": {
     "cohort": 0,
     "psa": 0,
     "microsim": 0,
-    "ceac_evpi": 3.118208,
-    "evppi_poly": 39.189792000000004,
-    "evppi_gam": 119.661
+    "ceac_evpi": 2.245834,
+    "evppi_poly": 6.8999999999999995,
+    "evppi_gam": 12.493166
   },
   "key_estimates": {
     "optimal_strategy_100k": 3,
     "ceaf_100k": 0.75885,
     "evpi_100k": 5736.272340600868,
-    "evppi_poly_100k": 220.07284493045128,
-    "evppi_gam_100k": 218.0019266289873,
+    "evppi_poly_100k": 220.07284493043937,
+    "evppi_gam_100k": 218.0019266289413,
     "microsim_mean_cost_0": null,
     "microsim_mean_qaly_0": null,
     "frontier": {

@@ -132,6 +132,7 @@ pub struct MicrosimResult {
     pub incremental_vs_reference: Vec<IncrementalMcse>,
 }
 
+#[inline]
 fn sample_categorical(probs: &[f64], u: f64) -> usize {
     let mut cum = 0.0;
     let last = probs.len() - 1;
@@ -142,6 +143,41 @@ fn sample_categorical(probs: &[f64], u: f64) -> usize {
         }
     }
     last
+}
+
+#[inline]
+fn sample_categorical_cdf(cdf: &[f64], u: f64) -> usize {
+    let last = cdf.len() - 1;
+    for (idx, &c) in cdf.iter().enumerate().take(last) {
+        if u < c {
+            return idx;
+        }
+    }
+    last
+}
+
+/// Pre-allocated per-worker scratch buffers for zero-allocation patient microsimulation loops.
+struct MicrosimWorkerScratch {
+    u_steps: Vec<f64>,
+    row_buf: Vec<f64>,
+    custom_p_flat: Vec<f64>,
+    custom_work_flat: Vec<f64>,
+    pat_costs: Vec<f64>,
+    pat_qalys: Vec<f64>,
+}
+
+impl MicrosimWorkerScratch {
+    fn new(t_total: usize, s: usize, d_count: usize) -> Self {
+        let ss = s * s;
+        Self {
+            u_steps: vec![0.0; t_total],
+            row_buf: vec![0.0; s],
+            custom_p_flat: vec![0.0; ss],
+            custom_work_flat: vec![0.0; ss],
+            pat_costs: vec![0.0; d_count],
+            pat_qalys: vec![0.0; d_count],
+        }
+    }
 }
 
 /// Scales off-diagonal exit hazards of row `cur_state` by `multiplier > 0` while preserving
@@ -278,6 +314,7 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
     let tp1 = t_total + 1;
     let ss = s * s;
     let mut flat_base_probs = vec![0.0; d_count * t_total * ss];
+    let mut flat_base_cdfs = vec![0.0; d_count * t_total * ss];
     let mut flat_costs = vec![0.0; d_count * tp1 * s];
     let mut flat_utils = vec![0.0; d_count * tp1 * s];
     let mut flat_init_costs = vec![0.0; d_count * s];
@@ -323,7 +360,16 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
         let mats = build_cycle_matrices(model, strat)?;
         for (t, mat) in mats.into_iter().enumerate() {
             let base = (d * t_total + t) * ss;
-            flat_base_probs[base..base + ss].copy_from_slice(mat.as_slice());
+            let mat_slice = mat.as_slice();
+            flat_base_probs[base..base + ss].copy_from_slice(mat_slice);
+            for r in 0..s {
+                let r_off = base + r * s;
+                let mut cum = 0.0;
+                for c in 0..s {
+                    cum += mat_slice[r * s + c];
+                    flat_base_cdfs[r_off + c] = cum;
+                }
+            }
         }
     }
 
@@ -424,11 +470,13 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
         })
         .collect();
 
+    let has_tunnels = !config.tunnel_adjustments.is_empty();
     let chunk_results: Vec<Result<ChunkStats>> = std::thread::scope(|scope| {
         let handles: Vec<_> = ranges
             .iter()
             .map(|&(start, end)| {
                 let flat_base_probs = &flat_base_probs;
+                let flat_base_cdfs = &flat_base_cdfs;
                 let flat_costs = &flat_costs;
                 let flat_utils = &flat_utils;
                 let flat_init_costs = &flat_init_costs;
@@ -449,12 +497,7 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
                     let chunk_len = end - start;
                     let mut stats =
                         ChunkStats::new(d_count, chunk_len, config.retain_patient_outcomes);
-                    let mut u_steps = vec![0.0; t_total];
-                    let mut row_buf = vec![0.0; s];
-                    let mut custom_p_flat = vec![0.0; ss];
-                    let mut custom_work_flat = vec![0.0; ss];
-                    let mut pat_costs = vec![0.0; d_count];
-                    let mut pat_qalys = vec![0.0; d_count];
+                    let mut scratch = MicrosimWorkerScratch::new(t_total, s, d_count);
 
                     for m in start..end {
                         let local_idx = m - start;
@@ -467,6 +510,7 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
                         );
                         let custom_age = has_bg_mortality
                             && (baseline.initial_age - model.start_age).abs() > 1.0e-12;
+                        let unit_risk = (baseline.risk_multiplier - 1.0).abs() <= 1.0e-15;
 
                         let crn_u_init = if config.use_crn {
                             let mut rng = Xoshiro256PlusPlus::seed_from_u64(seed_for_index(
@@ -474,7 +518,7 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
                                 m as u64,
                             ));
                             let u0 = rng.next_open_unit_f64();
-                            for slot in &mut u_steps {
+                            for slot in &mut scratch.u_steps {
                                 *slot = rng.next_open_unit_f64();
                             }
                             Some(u0)
@@ -495,7 +539,7 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
                                     strat_seed, m as u64,
                                 ));
                                 let u0 = rng.next_open_unit_f64();
-                                for slot in &mut u_steps {
+                                for slot in &mut scratch.u_steps {
                                     *slot = rng.next_open_unit_f64();
                                 }
                                 u0
@@ -526,40 +570,66 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
                             }
 
                             for t in 0..t_total {
-                                let mut mult = baseline.risk_multiplier;
-                                for adj in &config.tunnel_adjustments {
-                                    if adj.state_index == state && dwell > 0 {
-                                        let eff_dwell = dwell.min(adj.max_tunnel_cycles);
-                                        mult *=
-                                            adj.hazard_multiplier_per_cycle.powi(eff_dwell as i32);
-                                    }
-                                }
-
-                                let next_state = if custom_age {
-                                    let age_t = baseline.initial_age + (t as f64) * dt;
-                                    build_transition_matrix_for_cycle_flat(
-                                        model,
-                                        strat,
-                                        t,
-                                        age_t,
-                                        &mut custom_work_flat,
-                                        &mut custom_p_flat,
-                                    )?;
-                                    let base_row = &custom_p_flat[state * s..(state + 1) * s];
-                                    if (mult - 1.0).abs() <= 1.0e-15 {
-                                        sample_categorical(base_row, u_steps[t])
-                                    } else {
-                                        scale_transition_row(base_row, state, mult, &mut row_buf);
-                                        sample_categorical(&row_buf, u_steps[t])
-                                    }
-                                } else {
+                                let next_state = if !custom_age && !has_tunnels && unit_risk {
                                     let row_start = d_prob_base + t * ss + state * s;
-                                    let base_row = &flat_base_probs[row_start..row_start + s];
-                                    if (mult - 1.0).abs() <= 1.0e-15 {
-                                        sample_categorical(base_row, u_steps[t])
+                                    sample_categorical_cdf(
+                                        &flat_base_cdfs[row_start..row_start + s],
+                                        scratch.u_steps[t],
+                                    )
+                                } else {
+                                    let mut mult = baseline.risk_multiplier;
+                                    if has_tunnels {
+                                        for adj in &config.tunnel_adjustments {
+                                            if adj.state_index == state && dwell > 0 {
+                                                let eff_dwell = dwell.min(adj.max_tunnel_cycles);
+                                                mult *= adj
+                                                    .hazard_multiplier_per_cycle
+                                                    .powi(eff_dwell as i32);
+                                            }
+                                        }
+                                    }
+
+                                    if custom_age {
+                                        let age_t = baseline.initial_age + (t as f64) * dt;
+                                        build_transition_matrix_for_cycle_flat(
+                                            model,
+                                            strat,
+                                            t,
+                                            age_t,
+                                            &mut scratch.custom_work_flat,
+                                            &mut scratch.custom_p_flat,
+                                        )?;
+                                        let base_row =
+                                            &scratch.custom_p_flat[state * s..(state + 1) * s];
+                                        if (mult - 1.0).abs() <= 1.0e-15 {
+                                            sample_categorical(base_row, scratch.u_steps[t])
+                                        } else {
+                                            scale_transition_row(
+                                                base_row,
+                                                state,
+                                                mult,
+                                                &mut scratch.row_buf,
+                                            );
+                                            sample_categorical(&scratch.row_buf, scratch.u_steps[t])
+                                        }
                                     } else {
-                                        scale_transition_row(base_row, state, mult, &mut row_buf);
-                                        sample_categorical(&row_buf, u_steps[t])
+                                        let row_start = d_prob_base + t * ss + state * s;
+                                        if (mult - 1.0).abs() <= 1.0e-15 {
+                                            sample_categorical_cdf(
+                                                &flat_base_cdfs[row_start..row_start + s],
+                                                scratch.u_steps[t],
+                                            )
+                                        } else {
+                                            let base_row =
+                                                &flat_base_probs[row_start..row_start + s];
+                                            scale_transition_row(
+                                                base_row,
+                                                state,
+                                                mult,
+                                                &mut scratch.row_buf,
+                                            );
+                                            sample_categorical(&scratch.row_buf, scratch.u_steps[t])
+                                        }
                                     }
                                 };
 
@@ -621,8 +691,8 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
                             stats.cost_acc[d].push(total_c)?;
                             stats.qaly_acc[d].push(total_e)?;
                             stats.ly_acc[d].push(total_ly)?;
-                            pat_costs[d] = total_c;
-                            pat_qalys[d] = total_e;
+                            scratch.pat_costs[d] = total_c;
+                            scratch.pat_qalys[d] = total_e;
 
                             if let Some(rc) = &mut stats.retained_costs_flat {
                                 rc[d * chunk_len + local_idx] = total_c;
@@ -634,8 +704,8 @@ pub fn run_microsim(model: &MarkovModel, config: &MicrosimConfig) -> Result<Micr
 
                         // Paired incremental contrasts vs strategy 0
                         for d in 1..d_count {
-                            let dc = pat_costs[d] - pat_costs[0];
-                            let de = pat_qalys[d] - pat_qalys[0];
+                            let dc = scratch.pat_costs[d] - scratch.pat_costs[0];
+                            let de = scratch.pat_qalys[d] - scratch.pat_qalys[0];
                             stats.dc_acc[d - 1].push(dc)?;
                             stats.de_acc[d - 1].push(de)?;
                             stats.cov_acc[d - 1].push(dc, de)?;

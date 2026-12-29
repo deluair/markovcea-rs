@@ -561,8 +561,7 @@ pub fn competing_risks_to_probs(hazards: &Matrix, cycle_length: f64) -> Result<M
             h_tot += hij;
         }
         let x = h_tot * cycle_length;
-        let stay = (-x).exp();
-        let scale = expm1_div(x);
+        let (stay, scale) = competing_risk_stay_and_scale(x);
         probs.set(i, i, stay)?;
         for j in 0..s {
             if i == j {
@@ -649,6 +648,24 @@ pub fn generator_to_probs(generator: &Matrix, cycle_length: f64) -> Result<Matri
     Ok(probs)
 }
 
+/// Single-transcendental competing-risk kernel returning `(stay_prob, (1 - exp(-x)) / x)`
+/// with full IEEE-754 accuracy across all `x >= 0`.
+#[inline]
+pub(crate) fn competing_risk_stay_and_scale(x: f64) -> (f64, f64) {
+    if x == 0.0 {
+        (1.0, 1.0)
+    } else if x >= 0.5 {
+        let stay = (-x).exp();
+        (stay, (1.0 - stay) / x)
+    } else if x > 1.0e-8 {
+        let em1 = (-x).exp_m1();
+        (1.0 + em1, -em1 / x)
+    } else {
+        let stay = 1.0 + (-x).exp_m1();
+        (stay, expm1_div(x))
+    }
+}
+
 /// Zero-allocation flat-buffer version of [`competing_risks_to_probs`].
 pub(crate) fn competing_risks_to_probs_flat(
     hazards_flat: &[f64],
@@ -673,15 +690,16 @@ pub(crate) fn competing_risks_to_probs_flat(
             h_tot += hij;
         }
         let x = h_tot * cycle_length;
-        let stay = (-x).exp();
-        let scale = expm1_div(x);
-        probs_flat[row_base + i] = stay;
+        if x == 0.0 {
+            probs_flat[row_base..row_base + s].fill(0.0);
+            probs_flat[row_base + i] = 1.0;
+            continue;
+        }
+        let (stay, scale) = competing_risk_stay_and_scale(x);
         for j in 0..s {
-            if i == j {
-                continue;
-            }
             probs_flat[row_base + j] = (hazards_flat[row_base + j] * cycle_length) * scale;
         }
+        probs_flat[row_base + i] = stay;
     }
     Ok(())
 }

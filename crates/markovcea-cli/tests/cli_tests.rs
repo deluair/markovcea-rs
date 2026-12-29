@@ -252,6 +252,9 @@ fn cli_parity_and_bench_succeed() {
     assert!(bc_text.contains("\"command\": \"bench\""));
     assert!(bc_text.contains("\"cold_ms\""));
     assert!(bc_text.contains("\"median_ms\""));
+    assert!(bc_text.contains("\"scale_ms_median\""));
+    assert!(bc_text.contains("\"threads_scaling\""));
+    assert!(bc_text.contains("\"single_thread_ms\""));
     assert!(bc_text.contains("\"warm_runs\": 2"));
 
     // 3. bench on canonical model (small draws + microsim)
