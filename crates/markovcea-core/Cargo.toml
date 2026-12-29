@@ -7,3 +7,7 @@ authors.workspace = true
 description = "Core pure-Rust engine for time-varying Markov CEA, microsimulation, correlated PSA, CEAC/CEAF, and EVPI/EVPPI"
 
 [dependencies]
+
+[[example]]
+name = "phd_replication"
+path = "../../examples/phd_replication.rs"
